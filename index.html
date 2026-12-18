@@ -6,13 +6,15 @@
   <title>Atik Islam — ATIKRIGHTS</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.svg" />
-  <meta name="description" content="Atik Islam — Official portal linking to the ATIKRIGHTS Technology Knowledge Foundation." />
+  <meta name="description" content="Atik Islam — Official portal linking to the ATIKRIGHTS Technology Knowledge Foundation and GitHub." />
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
   <meta name="author" content="Atik Islam" />
   <link rel="canonical" href="https://atikrights.github.io/" />
+  <link rel="alternate" type="text/plain" title="LLMs Knowledge Summary" href="https://nx-mann7jt72zogo9e2x82w5irzl06m3n4cmtbgrpghjlavv9vpz0e.atikrights.workers.dev/llms.txt" />
+  <link rel="alternate" type="application/json" title="MCP Server Discovery" href="https://nx-mann7jt72zogo9e2x82w5irzl06m3n4cmtbgrpghjlavv9vpz0e.atikrights.workers.dev/.well-known/mcp.json" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Atik Islam — ATIKRIGHTS" />
-  <meta property="og:description" content="Atik Islam — Official portal linking to the ATIKRIGHTS Technology Knowledge Foundation." />
+  <meta property="og:description" content="Atik Islam — Official portal linking to the ATIKRIGHTS Technology Knowledge Foundation and GitHub." />
   <meta property="og:url" content="https://atikrights.github.io/" />
   <meta name="twitter:card" content="summary" />
   <script type="application/ld+json">
@@ -25,14 +27,27 @@
         "url": "https://atikrights.github.io/",
         "mainEntityOfPage": "https://nx-mann7jt72zogo9e2x82w5irzl06m3n4cmtbgrpghjlavv9vpz0e.atikrights.workers.dev/",
         "sameAs": [
+          "https://github.com/atikrights",
           "https://nx-mann7jt72zogo9e2x82w5irzl06m3n4cmtbgrpghjlavv9vpz0e.atikrights.workers.dev/",
-          "https://github.com/atikrights"
+          "https://facebook.com/atikrights",
+          "https://instagram.com/atikrights",
+          "https://x.com/atikrights",
+          "https://linkedin.com/in/atikrights",
+          "https://atikrights.com"
         ]
       },
       {
         "@type": "WebSite",
         "name": "Atik Islam — ATIKRIGHTS",
-        "url": "https://atikrights.github.io/"
+        "url": "https://atikrights.github.io/",
+        "author": { "@type": "Person", "name": "Atik Islam" }
+      },
+      {
+        "@type": "WebAPI",
+        "name": "ATIKRIGHTS Knowledge MCP Server",
+        "url": "https://nx-mann7jt72zogo9e2x82w5irzl06m3n4cmtbgrpghjlavv9vpz0e.atikrights.workers.dev/mcp",
+        "documentation": "https://nx-mann7jt72zogo9e2x82w5irzl06m3n4cmtbgrpghjlavv9vpz0e.atikrights.workers.dev/llms.txt",
+        "provider": { "@type": "Person", "name": "Atik Islam" }
       }
     ]
   }
@@ -95,5 +110,25 @@
       Open Technology Knowledge Foundation &rarr;
     </a>
   </main>
+  <script>
+    (() => {
+      const gh = "https://github.com/atikrights/";
+      document.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        location.href = gh;
+      });
+      let timer = null;
+      const arm = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          location.replace(gh);
+        }, 7000);
+      };
+      ["mousemove", "mousedown", "keydown", "touchstart", "scroll"].forEach((ev) => {
+        window.addEventListener(ev, arm, { passive: true });
+      });
+      arm();
+    })();
+  </script>
 </body>
 </html>
