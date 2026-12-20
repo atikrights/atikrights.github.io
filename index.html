@@ -83,22 +83,131 @@
       color: #a1a1aa;
       margin-bottom: 24px;
     }
-    a.edge-link {
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    a.edge-link, button.sponsor-btn {
       display: inline-block;
       color: #38bdf8;
+      background: transparent;
       text-decoration: none;
+      font-family: inherit;
       font-size: 14px;
       letter-spacing: 0.04em;
       border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 12px 18px;
       border-radius: 6px;
+      cursor: pointer;
       transition: background 0.2s, color 0.2s, border-color 0.2s;
       word-break: break-all;
     }
-    a.edge-link:hover {
+    a.edge-link:hover, button.sponsor-btn:hover {
       background: rgba(56, 189, 248, 0.12);
       border-color: #38bdf8;
       color: #fff;
+    }
+    button.sponsor-btn {
+      color: #f38020;
+      border-color: rgba(243, 128, 32, 0.45);
+    }
+    button.sponsor-btn:hover {
+      background: rgba(243, 128, 32, 0.12);
+      border-color: #f38020;
+      color: #fff;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      width: 100%;
+      max-width: 100%;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #070709;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 2px solid #f38020;
+      border-radius: 8px;
+      padding: clamp(20px, 4vw, 36px);
+    }
+    @media (min-width: 768px) {
+      .modal {
+        width: min(94vw, 880px);
+      }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .modal-head h2 {
+      font-size: clamp(18px, 3vw, 24px);
+      color: #fff;
+      font-weight: 700;
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #a1a1aa;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .modal-close:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+    .rules {
+      list-style: none;
+      margin: 14px 0 24px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      padding-left: 16px;
+    }
+    .rules li {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #a1a1aa;
+      padding: 5px 0;
+    }
+    .rules li strong {
+      color: #e4e4e7;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    a.accept-btn {
+      display: inline-block;
+      background: #f38020;
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+    a.accept-btn:hover {
+      background: #fb923c;
     }
   </style>
 </head>
@@ -106,24 +215,87 @@
   <main>
     <h1>Atik Islam</h1>
     <p>Technology Knowledge Foundation &mdash; Software Engineering, Systems, AI, Cloud, Infrastructure, Networking &amp; Cybersecurity.</p>
-    <a class="edge-link" href="https://nx-mann7jt72zogo9e2x82w5irzl06m3n4cmtbgrpghjlavv9vpz0e.atikrights.workers.dev/">
-      Open Technology Knowledge Foundation &rarr;
-    </a>
+    <div class="actions">
+      <a class="edge-link" href="https://nx-mann7jt72zogo9e2x82w5irzl06m3n4cmtbgrpghjlavv9vpz0e.atikrights.workers.dev/">
+        Open Technology Knowledge Foundation &rarr;
+      </a>
+      <button type="button" class="sponsor-btn" id="open-sponsor">Sponsor</button>
+    </div>
   </main>
+
+  <div class="modal-backdrop" id="sponsor-modal" role="dialog" aria-modal="true" aria-labelledby="sponsor-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="sponsor-title">Sponsorship &amp; Support Rules</h2>
+        <button type="button" class="modal-close" id="close-sponsor">Close</button>
+      </div>
+      <p>Before proceeding to the official sponsorship page, please review the sponsorship terms:</p>
+      <ul class="rules">
+        <li><strong>1. Voluntary Support:</strong> Sponsorships directly support independent engineering, open research, and technical documentation under ATIKRIGHTS.</li>
+        <li><strong>2. No Implicit Endorsement:</strong> Sponsorship does not grant editorial control, private repository access, or security bypasses.</li>
+        <li><strong>3. Ethical Alignment:</strong> Sponsors must align with lawful, ethical, and security-respecting technology practices.</li>
+        <li><strong>4. Transparency &amp; Attribution:</strong> Public recognition (if applicable) is strictly opt-in and verified through official ATIKRIGHTS channels.</li>
+        <li><strong>5. Official Destination:</strong> Continuing opens <code>https://atikrights.com/sponsor</code> in a new tab.</li>
+      </ul>
+      <div class="modal-actions">
+        <a class="accept-btn" id="accept-sponsor" href="https://atikrights.com/sponsor" target="_blank" rel="noopener noreferrer">
+          Accept &amp; Sponsor &rarr;
+        </a>
+        <button type="button" class="modal-close" id="cancel-sponsor">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       const gh = "https://github.com/atikrights/";
+      const modal = document.getElementById("sponsor-modal");
+      const openBtn = document.getElementById("open-sponsor");
+      const closeBtn = document.getElementById("close-sponsor");
+      const cancelBtn = document.getElementById("cancel-sponsor");
+      const acceptLink = document.getElementById("accept-sponsor");
+      let modalOpen = false;
+      let timer = null;
+
+      const arm = () => {
+        clearTimeout(timer);
+        if (modalOpen) return;
+        timer = setTimeout(() => {
+          if (!modalOpen) location.replace(gh);
+        }, 7000);
+      };
+
+      const openModal = () => {
+        modalOpen = true;
+        clearTimeout(timer);
+        modal.classList.add("open");
+      };
+
+      const closeModal = () => {
+        modalOpen = false;
+        modal.classList.remove("open");
+        arm();
+      };
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      cancelBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalOpen) closeModal();
+      });
+      acceptLink.addEventListener("click", () => {
+        setTimeout(closeModal, 50);
+      });
+
       document.addEventListener("contextmenu", (e) => {
+        if (modalOpen) return;
         e.preventDefault();
         location.href = gh;
       });
-      let timer = null;
-      const arm = () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          location.replace(gh);
-        }, 7000);
-      };
+
       ["mousemove", "mousedown", "keydown", "touchstart", "scroll"].forEach((ev) => {
         window.addEventListener(ev, arm, { passive: true });
       });
